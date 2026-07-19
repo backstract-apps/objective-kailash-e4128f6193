@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: objective-kailash-e4128f6193-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-1e796d-coll-183d01ad0eab4e30917d07c51bd09dba/ # e.g. /infallible-naveen-... objective-kailash-e4128f6193/
+  scaleTargetRef:
+    name: objective-kailash-e4128f6193-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: objective-kailash-e4128f6193-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
